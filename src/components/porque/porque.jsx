@@ -16,6 +16,8 @@ import {
   Clock,
   CheckCircle2,
   ArrowUpRight,
+  Star,
+  Globe,
 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 
@@ -23,8 +25,11 @@ import { useLanguage } from "../../context/LanguageContext";
 import valdrenVideo from "../../assets/Video/Valdren_AI_Valcode_Software.mp4";
 import valdrenPoster from "../../assets/img/valdren-poster.jpg";
 import ispoweringImg from "../../assets/img/ispoweirn1.png";
+import amcoImg from "../../assets/img/proyecto amco.jpeg";
 
 const ISP_DEMO_URL = "https://ispowering.onrender.com/";
+const AMCO_URL = "https://www.amcoltda.com/";
+const CALENDLY_LINK = "https://calendly.com/softwarevalcode/nueva-reunion";
 
 // Capítulos del video (segundos exactos de la edición)
 const CHAPTERS = [
@@ -183,48 +188,95 @@ const PorqueValcode = () => {
           </Motion.p>
         </div>
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-6">
-        {/* ================= IZQUIERDA: VALDREN AI (VIDEO) ================= */}
-        <Motion.div
+        {/* ================= PROYECTO DESTACADO: AMCO ================= */}
+        <Motion.article
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex flex-col lg:row-span-2 lg:grid lg:grid-rows-subgrid"
+          className="group relative grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_30px_80px_-30px_rgba(15,40,80,0.35)] lg:grid-cols-[1.25fr_1fr]"
         >
-          <div className="mb-5 lg:mb-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-700">
-              {t("showcase_valdren_tag")}
-            </p>
-            <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              {t("showcase_valdren_title")}
-            </h3>
-            <p className="mt-2 text-sm font-light leading-relaxed text-slate-600 sm:text-base">
-              {t("showcase_valdren_desc")}
-            </p>
-          </div>
+          <a
+            href={AMCO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t("showcase_amco_btn")}
+            className="relative block aspect-[16/10] overflow-hidden bg-slate-100 lg:aspect-auto lg:min-h-[440px]"
+          >
+            <img
+              src={amcoImg}
+              alt={t("showcase_amco_title")}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+            />
+            <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-md bg-blue-600 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow-lg">
+              <Star className="h-3.5 w-3.5 fill-white" />
+              {t("showcase_featured")}
+            </span>
+          </a>
 
-          <div className="relative flex-1">
-          {/* Halo */}
-          <div className="absolute -inset-3 rounded-[32px] bg-gradient-to-br from-blue-600/20 via-cyan-400/10 to-transparent blur-2xl" />
-
-          <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_30px_80px_-20px_rgba(15,40,80,0.35)]">
-            {/* Barra de ventana */}
-            <div className="flex items-center gap-3 border-b border-slate-200/80 bg-slate-50/90 px-4 py-2.5">
-              <div className="flex gap-1.5">
-                <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-                <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-                <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-              </div>
-              <div className="mx-auto hidden items-center gap-2 rounded-lg bg-white px-4 py-1 text-xs text-slate-500 ring-1 ring-slate-200 sm:flex">
-                <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                valdren.ai / demo
-              </div>
-              <span className="ml-auto flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-blue-700 sm:ml-0">
-                <Cpu className="h-3 w-3" /> IA local
-              </span>
+          <div className="flex flex-col justify-center gap-6 p-6 sm:p-10">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-700">
+                {t("showcase_amco_tag")}
+              </p>
+              <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
+                {t("showcase_amco_title")}
+              </h3>
+              <p className="mt-3 text-sm font-light leading-relaxed text-slate-600 sm:text-base">
+                {t("showcase_amco_desc")}
+              </p>
             </div>
 
+            <ul className="space-y-2.5">
+              {["showcase_amco_feat1", "showcase_amco_feat2", "showcase_amco_feat3"].map((k) => (
+                <li key={k} className="flex items-start gap-2.5 text-sm text-slate-700">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                  {t(k)}
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap gap-2">
+              {["React", "Tailwind CSS", "UI/UX"].map((tech) => (
+                <span key={tech} className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-col gap-3 border-t border-slate-100 pt-6 sm:flex-row sm:items-center">
+              <a
+                href={AMCO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-950 px-6 py-3 text-sm font-bold text-white transition hover:bg-slate-800 active:scale-95"
+              >
+                {t("showcase_amco_btn")}
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-slate-500">
+                <Globe className="h-3.5 w-3.5" /> amcoltda.com
+              </span>
+            </div>
+          </div>
+        </Motion.article>
+
+        {/* ================= OTROS PROYECTOS ================= */}
+        <div className="mb-6 mt-14 flex items-center gap-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{t("showcase_more")}</p>
+          <span className="h-px flex-1 bg-slate-200" />
+        </div>
+
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {/* ---------- VALDREN AI (VIDEO) ---------- */}
+          <Motion.article
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_60px_-30px_rgba(15,40,80,0.35)] transition-shadow duration-300 hover:shadow-[0_30px_70px_-25px_rgba(15,40,80,0.4)]"
+          >
             {/* Video */}
             <div className="group relative aspect-video w-full bg-slate-950">
               <video
@@ -242,6 +294,10 @@ const PorqueValcode = () => {
                 onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
               />
 
+              <span className="pointer-events-none absolute left-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-md bg-slate-950/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                <Cpu className="h-3 w-3" /> IA local
+              </span>
+
               {/* Overlay inicial */}
               <AnimatePresence>
                 {!started && (
@@ -253,15 +309,12 @@ const PorqueValcode = () => {
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="absolute inset-0 flex flex-col items-center justify-end bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-transparent pb-8 sm:justify-center sm:pb-0"
+                    className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent"
                   >
-                    <span className="relative flex h-16 w-16 items-center justify-center sm:h-24 sm:w-24">
-                      <span className="absolute inset-0 animate-ping rounded-full bg-white/30" />
-                      <span className="relative flex h-full w-full items-center justify-center rounded-full bg-white shadow-2xl transition-transform duration-300 group-hover:scale-105">
-                        <Play className="ml-1 h-7 w-7 fill-blue-600 text-blue-600 sm:h-9 sm:w-9" />
-                      </span>
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-2xl transition-transform duration-300 group-hover:scale-105 sm:h-20 sm:w-20">
+                      <Play className="ml-1 h-7 w-7 fill-blue-600 text-blue-600" />
                     </span>
-                    <span className="mt-4 rounded-full bg-white/10 px-4 py-1.5 text-xs font-medium text-white backdrop-blur-md ring-1 ring-white/20 sm:absolute sm:bottom-6">
+                    <span className="absolute bottom-4 rounded-md bg-white/10 px-3 py-1 text-xs font-medium text-white ring-1 ring-white/20 backdrop-blur-md">
                       {t("porque_watch") || "Ver demo"} · 1:35
                     </span>
                   </Motion.button>
@@ -303,10 +356,10 @@ const PorqueValcode = () => {
                       ))}
                   </div>
                   <div className="flex items-center gap-3 text-white">
-                    <button type="button" onClick={togglePlay} aria-label={playing ? "Pausar" : "Reproducir"} className="rounded-full p-1.5 hover:bg-white/15">
+                    <button type="button" onClick={togglePlay} aria-label={playing ? "Pausar" : "Reproducir"} className="rounded-md p-1.5 hover:bg-white/15">
                       {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
                     </button>
-                    <button type="button" onClick={toggleMute} aria-label={muted ? "Activar sonido" : "Silenciar"} className="rounded-full p-1.5 hover:bg-white/15">
+                    <button type="button" onClick={toggleMute} aria-label={muted ? "Activar sonido" : "Silenciar"} className="rounded-md p-1.5 hover:bg-white/15">
                       {muted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
                     </button>
                     <span className="font-mono text-xs text-white/80">
@@ -317,7 +370,7 @@ const PorqueValcode = () => {
                         · {t(CHAPTERS[activeChapter].key) || CHAPTERS[activeChapter].label}
                       </span>
                     )}
-                    <button type="button" onClick={fullscreen} aria-label="Pantalla completa" className="ml-auto rounded-full p-1.5 hover:bg-white/15">
+                    <button type="button" onClick={fullscreen} aria-label="Pantalla completa" className="ml-auto rounded-md p-1.5 hover:bg-white/15">
                       <Maximize2 className="h-5 w-5" />
                     </button>
                   </div>
@@ -325,149 +378,130 @@ const PorqueValcode = () => {
               )}
             </div>
 
-            {/* Capítulos */}
-            <div className="flex gap-2 overflow-x-auto border-t border-slate-200/80 bg-white px-4 py-3 [scrollbar-width:none] sm:grid sm:grid-cols-3">
-              {CHAPTERS.map((ch, i) => {
-                const isActive = i === activeChapter;
-                const next = CHAPTERS[i + 1]?.start ?? duration;
-                const fill = isActive && next > ch.start ? ((time - ch.start) / (next - ch.start)) * 100 : i < activeChapter ? 100 : 0;
-                return (
-                  <button
-                    key={ch.key}
-                    type="button"
-                    onClick={() => seekTo(ch.start)}
-                    className={`group/ch relative min-w-[170px] shrink-0 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all sm:min-w-0 ${
-                      isActive ? "border-blue-200 bg-blue-50/70" : "border-slate-200 hover:border-slate-300 hover:bg-slate-50"
-                    }`}
-                  >
-                    <span className={`block font-mono text-[10px] font-semibold ${isActive ? "text-blue-600" : "text-slate-400"}`}>
-                      {String(i + 1).padStart(2, "0")} · {formatTime(ch.start)}
+            {/* Contenido */}
+            <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-700">
+                  {t("showcase_valdren_tag")}
+                </p>
+                <h3 className="mt-2 text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+                  {t("showcase_valdren_title")}
+                </h3>
+                <p className="mt-2 text-sm font-light leading-relaxed text-slate-600">
+                  {t("showcase_valdren_desc")}
+                </p>
+              </div>
+
+              <ul className="space-y-2.5">
+                {features.map((f) => (
+                  <li key={f.title} className="flex items-start gap-2.5 text-sm text-slate-700">
+                    <span className="mt-0.5 inline-flex shrink-0 rounded-md bg-blue-50 p-1 text-blue-600 [&>svg]:h-3.5 [&>svg]:w-3.5">
+                      {f.icon}
                     </span>
-                    <span className={`mt-0.5 block truncate text-xs font-semibold ${isActive ? "text-slate-950" : "text-slate-700"}`}>
-                      {t(ch.key) || ch.label}
+                    <span>
+                      <span className="font-semibold text-slate-900">{f.title}.</span>{" "}
+                      <span className="font-light text-slate-600">{f.desc}</span>
                     </span>
-                    <span className="absolute inset-x-0 bottom-0 h-0.5 bg-slate-100">
-                      <span className="block h-full bg-blue-600 transition-[width] duration-200" style={{ width: `${Math.max(0, Math.min(fill, 100))}%` }} />
-                    </span>
-                  </button>
-                );
-              })}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-auto flex flex-col gap-3 border-t border-slate-100 pt-5 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={togglePlay}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700 active:scale-95"
+                >
+                  {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                  {t("porque_watch") || "Ver demo"}
+                </button>
+                <a
+                  href={CALENDLY_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-sm font-bold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50 active:scale-95"
+                >
+                  {t("btn_agendar_demo")}
+                </a>
+              </div>
             </div>
+          </Motion.article>
 
-            {/* Beneficios de Valdren */}
-            <ul className="grid flex-1 grid-cols-1 content-center gap-3 border-t border-slate-200/80 bg-slate-50/60 px-4 py-4 sm:grid-cols-3">
-              {features.map((f) => (
-                <li key={f.title} className="flex items-start gap-2.5">
-                  <span className="mt-0.5 inline-flex shrink-0 rounded-lg bg-blue-50 p-1.5 text-blue-600 [&>svg]:h-4 [&>svg]:w-4">
-                    {f.icon}
-                  </span>
-                  <span>
-                    <span className="block text-xs font-bold text-slate-900">{f.title}</span>
-                    <span className="mt-0.5 block text-[11px] font-light leading-snug text-slate-600">{f.desc}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          </div>
-        </Motion.div>
-
-        {/* ================= DERECHA: ISPOWERING BUSINESS (DEMO EN VIVO) ================= */}
-        <Motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex flex-col lg:row-span-2 lg:grid lg:grid-rows-subgrid"
-        >
-          <div className="mb-5 lg:mb-0">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-700">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+          {/* ---------- ISPOWERING BUSINESS (DEMO EN VIVO) ---------- */}
+          <Motion.article
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_20px_60px_-30px_rgba(15,40,80,0.35)] transition-shadow duration-300 hover:shadow-[0_30px_70px_-25px_rgba(15,40,80,0.4)]"
+          >
+            <a
+              href={ISP_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("proj_demo_btn")}
+              className="group relative block aspect-video w-full overflow-hidden bg-slate-950"
+            >
+              <img
+                src={ispoweringImg}
+                alt={t("proj_card2_image_alt")}
+                loading="lazy"
+                className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+              />
+              <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-md bg-slate-950/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-blue-400" />
+                </span>
+                Live
               </span>
-              {t("showcase_isp_tag")}
-            </p>
-            <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">
-              {t("showcase_isp_title")}
-            </h3>
-            <p className="mt-2 text-sm font-light leading-relaxed text-slate-600 sm:text-base">
-              {t("showcase_isp_desc")}
-            </p>
-          </div>
-
-          <div className="relative flex-1">
-            <div className="absolute -inset-3 rounded-[32px] bg-gradient-to-br from-indigo-600/20 via-blue-500/10 to-transparent blur-2xl" />
-
-            <div className="relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-800 bg-slate-950 shadow-[0_30px_80px_-20px_rgba(15,40,80,0.45)]">
-              {/* Barra de ventana */}
-              <div className="flex items-center gap-3 border-b border-white/10 bg-slate-900/90 px-4 py-2.5">
-                <div className="flex gap-1.5">
-                  <span className="h-3 w-3 rounded-full bg-[#FF5F57]" />
-                  <span className="h-3 w-3 rounded-full bg-[#FEBC2E]" />
-                  <span className="h-3 w-3 rounded-full bg-[#28C840]" />
-                </div>
-                <div className="mx-auto hidden items-center gap-2 rounded-lg bg-white/5 px-4 py-1 text-xs text-slate-400 ring-1 ring-white/10 sm:flex">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                  ispowering.onrender.com
-                </div>
-                <span className="ml-auto flex items-center gap-1.5 rounded-full bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-emerald-300 sm:ml-0">
-                  Live
+              <span className="absolute inset-0 flex items-center justify-center bg-slate-950/0 opacity-0 transition duration-300 group-hover:bg-slate-950/50 group-hover:opacity-100">
+                <span className="flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-bold text-slate-950 shadow-xl">
+                  <Rocket className="h-4 w-4 text-blue-600" /> {t("proj_demo_btn")}
                 </span>
+              </span>
+            </a>
+
+            <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-700">
+                  {t("showcase_isp_tag")}
+                </p>
+                <h3 className="mt-2 text-xl font-extrabold tracking-tight text-slate-950 sm:text-2xl">
+                  {t("showcase_isp_title")}
+                </h3>
+                <p className="mt-2 text-sm font-light leading-relaxed text-slate-600">
+                  {t("showcase_isp_desc")}
+                </p>
               </div>
 
-              {/* Vista de la plataforma */}
-              <a
-                href={ISP_DEMO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("proj_demo_btn")}
-                className="group relative block aspect-video w-full overflow-hidden bg-slate-950"
-              >
-                <img
-                  src={ispoweringImg}
-                  alt={t("proj_card2_image_alt")}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
-                />
-                <span className="absolute inset-0 flex items-center justify-center bg-slate-950/0 opacity-0 transition duration-300 group-hover:bg-slate-950/50 group-hover:opacity-100">
-                  <span className="flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-slate-950 shadow-xl">
-                    <Rocket className="h-4 w-4 text-blue-600" /> {t("proj_demo_btn")}
-                  </span>
-                </span>
-              </a>
+              <ul className="space-y-2.5">
+                {["showcase_isp_feat1", "showcase_isp_feat2", "showcase_isp_feat3"].map((k) => (
+                  <li key={k} className="flex items-start gap-2.5 text-sm text-slate-700">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                    {t(k)}
+                  </li>
+                ))}
+              </ul>
 
-              {/* Características + CTA */}
-              <div className="flex flex-1 flex-col justify-between gap-5 border-t border-white/10 px-5 py-5 sm:px-6">
-                <ul className="space-y-2.5">
-                  {["showcase_isp_feat1", "showcase_isp_feat2", "showcase_isp_feat3"].map((k) => (
-                    <li key={k} className="flex items-start gap-2.5 text-sm text-slate-300">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                      {t(k)}
-                    </li>
-                  ))}
-                </ul>
-
-                <div>
-                  <a
-                    href={ISP_DEMO_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 active:scale-95"
-                  >
-                    <Rocket className="h-4 w-4" />
-                    {t("proj_demo_btn")}
-                    <ArrowUpRight className="h-4 w-4" />
-                  </a>
-                  <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-slate-500">
-                    <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    {t("proj_demo_note")}
-                  </p>
-                </div>
+              <div className="mt-auto border-t border-slate-100 pt-5">
+                <a
+                  href={ISP_DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700 active:scale-95"
+                >
+                  <Rocket className="h-4 w-4" />
+                  {t("proj_demo_btn")}
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-slate-500">
+                  <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                  {t("proj_demo_note")}
+                </p>
               </div>
             </div>
-          </div>
-        </Motion.div>
+          </Motion.article>
         </div>
 
         <Motion.div
@@ -484,14 +518,15 @@ const PorqueValcode = () => {
               {t("porque_roadmap_desc") || "Valdren AI crece con cada versión. Llévalo a tu empresa."}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => window.open("https://calendly.com/softwarevalcode/nueva-reunion", "_blank", "noopener,noreferrer")}
-            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-md transition-all hover:bg-slate-100 active:scale-95 sm:w-auto"
+          <a
+            href={CALENDLY_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex w-full shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-slate-950 shadow-md transition-all hover:bg-slate-100 active:scale-95 sm:w-auto"
           >
             {t("porque_cta_button") || "Agendar una demo"}
             <ArrowRight className="h-4 w-4" />
-          </button>
+          </a>
         </Motion.div>
       </div>
     </section>

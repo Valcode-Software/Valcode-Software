@@ -3,16 +3,9 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 const STORAGE_KEY = "valcode-theme";
 const ThemeContext = createContext({ theme: "light", toggleTheme: () => {}, setTheme: () => {} });
 
-const getInitialTheme = () => {
-  if (typeof window === "undefined") return "light";
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === "light" || saved === "dark") return saved;
-  } catch {
-    /* almacenamiento bloqueado */
-  }
-  return "light";
-};
+// El selector de modo oscuro se retiró del navbar: el sitio siempre inicia en modo claro
+// (ignora un "dark" guardado antes para que nadie quede atrapado en modo oscuro).
+const getInitialTheme = () => "light";
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(getInitialTheme);

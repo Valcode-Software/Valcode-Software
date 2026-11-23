@@ -119,6 +119,9 @@ export const translations = {
     hero_main_desc: "Creamos software a medida y agentes inteligentes que automatizan procesos, mejoran la atención y convierten oportunidades en crecimiento para tu negocio.",
     btn_servicios: "Explorar soluciones",
     btn_contacto: "Hablemos de tu proyecto",
+    btn_agendar_demo: "Agendar demo",
+    hero_video_badge: "Agente de IA en WhatsApp",
+    hero_video_caption: "Mira cómo nuestro agente atiende a tus clientes 24/7 por WhatsApp.",
     tech_subtitle: "Arquitectura tecnológica integrada",
     tech_title: "De la idea a una solución digital lista para crecer",
     tech_desc: "Conectamos inteligencia artificial, datos, backend y experiencias web en un flujo de trabajo diseñado alrededor de los objetivos de tu empresa.",
@@ -148,6 +151,7 @@ export const translations = {
 
     // industrias
     industries_title: "Industrias en las que nos especializamos",
+    industries_tag: "Impacto transversal",
     industries_subtitle: "Soluciones digitales diseñadas para diferentes sectores empresariales",
     industries_automotriz: "Software Automotriz",
     industries_finanzas: "Software para banca y finanzas",
@@ -175,7 +179,16 @@ export const translations = {
     showcase_badge: "Nuestros productos en acción",
     showcase_title: "Míralo funcionar. ",
     showcase_title_highlight: "Pruébalo tú mismo.",
-    showcase_desc: "Dos plataformas construidas por Valcode Software: un agente de IA que clasifica PQRS y un ecosistema que conecta emprendedores con inversionistas.",
+    showcase_desc: "Proyectos reales construidos por Valcode Software: sitios corporativos, agentes de IA y plataformas que conectan negocios.",
+    showcase_featured: "Proyecto destacado",
+    showcase_amco_tag: "AMCO Ltda. · Sitio web corporativo",
+    showcase_amco_title: "Presencia digital para una constructora",
+    showcase_amco_desc: "Diseñamos y desarrollamos el sitio corporativo de AMCO Ltda.: una web moderna que presenta sus proyectos ejecutados, sus servicios y canales directos de contacto.",
+    showcase_amco_feat1: "Portafolio de proyectos ejecutados",
+    showcase_amco_feat2: "Diseño responsive para cualquier dispositivo",
+    showcase_amco_feat3: "Canales de contacto directos para nuevos clientes",
+    showcase_amco_btn: "Visitar sitio",
+    showcase_more: "Más proyectos",
     showcase_valdren_tag: "Valdren AI · Video demo",
     showcase_valdren_title: "El agente de PQRS que clasifica por ti",
     showcase_valdren_desc: "Recibe peticiones, quejas, reclamos y sugerencias, las entiende con IA y las envía priorizadas al equipo correcto.",
@@ -230,6 +243,7 @@ export const translations = {
 
     // servicios
     servicios_title: "Nuestros Servicios",
+    servicios_desc: "Impulsamos la transformación digital de tu empresa mediante software a la medida, automatización inteligente y agentes de IA avanzados.",
     servicios_subtitle: "Soluciones digitales que impulsan negocios",
     servicios_serv1_title: "AUTOMATIZACIÓN INTELIGENTE",
     servicios_serv1_desc: "Elimine tareas repetitivas y ahorre horas de trabajo con flujos automáticos.",
@@ -266,6 +280,7 @@ export const translations = {
 
     // pages/nosotros
     us_title: "Tu Empresa ha llegado",
+    us_subtitle: "Nuestra esencia y visión",
     us_purpose: "Nuestro Propósito",
     us_desc1: "En Valcode trabajamos con el firme propósito de ofrecer soluciones digitales innovadoras que impulsen la transformación tecnológica de negocios pequeños. Nuestro objetivo es convertir la tecnología en un aliado estratégico que genere valor, optimice procesos y potencie la competitividad en un mercado en constante evolución.",
     us_desc2: "Nos dedicamos a simplificar procesos y potenciar negocios con herramientas digitales avanzadas, brindando soluciones personalizadas para cada necesidad.",
@@ -283,6 +298,7 @@ export const translations = {
 
     // pages/proyectos
     proj_title: "Nuestros Proyectos",
+    proj_desc: "Explora las plataformas de software de alto impacto y las soluciones basadas en inteligencia artificial que estamos construyendo.",
     proj_subtitle: "Soluciones digitales que impulsan negocios",
     proj_card1: "Plataforma Web Empresarial",
     proj_card1_desc: "Desarrollo de una plataforma web corporativa orientada a la gestión y visualización de proyectos, diseñada para optimizar procesos internos, centralizar la información y mejorar la toma de decisiones estratégicas.",
@@ -600,6 +616,9 @@ export const translations = {
     hero_main_desc: "We build custom software and intelligent agents that automate processes, improve customer service, and turn opportunities into business growth.",
     btn_servicios: "Explore solutions",
     btn_contacto: "Let's discuss your project",
+    btn_agendar_demo: "Book a demo",
+    hero_video_badge: "AI agent on WhatsApp",
+    hero_video_caption: "See how our agent serves your customers 24/7 on WhatsApp.",
     tech_subtitle: "Integrated technology architecture",
     tech_title: "From idea to a digital solution built to grow",
     tech_desc: "We connect artificial intelligence, data, backend services, and web experiences in a workflow designed around your company's goals.",
@@ -629,6 +648,7 @@ export const translations = {
 
     // industrias
     industries_title: "Industries we specialize in",
+    industries_tag: "Cross-industry impact",
     industries_subtitle: "Digital solutions designed for different business sectors",
     industries_automotriz: "Automotive Software",
     industries_finanzas: "Software for Banking and Finance",
@@ -656,7 +676,16 @@ export const translations = {
     showcase_badge: "Our products in action",
     showcase_title: "Watch it work. ",
     showcase_title_highlight: "Try it yourself.",
-    showcase_desc: "Two platforms built by Valcode Software: an AI agent that classifies citizen requests and an ecosystem connecting entrepreneurs with investors.",
+    showcase_desc: "Real projects built by Valcode Software: corporate websites, AI agents, and platforms that connect businesses.",
+    showcase_featured: "Featured project",
+    showcase_amco_tag: "AMCO Ltda. · Corporate website",
+    showcase_amco_title: "Digital presence for a construction company",
+    showcase_amco_desc: "We designed and built AMCO Ltda.'s corporate website: a modern site that showcases its completed projects, its services, and direct contact channels.",
+    showcase_amco_feat1: "Portfolio of completed projects",
+    showcase_amco_feat2: "Responsive design for any device",
+    showcase_amco_feat3: "Direct contact channels for new clients",
+    showcase_amco_btn: "Visit website",
+    showcase_more: "More projects",
     showcase_valdren_tag: "Valdren AI · Video demo",
     showcase_valdren_title: "The request-handling agent that classifies for you",
     showcase_valdren_desc: "It receives petitions, complaints, claims, and suggestions, understands them with AI, and routes them by priority to the right team.",
@@ -711,6 +740,7 @@ export const translations = {
 
     // servicios
     servicios_title: "Our Services",
+    servicios_desc: "We drive your company's digital transformation through custom software, intelligent automation, and advanced AI agents.",
     servicios_subtitle: "Digital solutions that drive businesses",
     servicios_serv1_title: "INTELLIGENT AUTOMATION",
     servicios_serv1_desc: "Eliminate repetitive tasks and save hours of work with automated flows.",
@@ -747,6 +777,7 @@ export const translations = {
 
     // pages/nosotros
     us_title: "Your Company has arrived",
+    us_subtitle: "Our essence and vision",
     us_purpose: "Our Purpose",
     us_desc1: "At Valcode we work with the firm purpose of offering innovative digital solutions that drive the technological transformation of small businesses. Our goal is to turn technology into a strategic ally that generates value, optimizes processes, and drives competitiveness in a constantly evolving market.",
     us_desc2: "We are dedicated to simplifying processes and boosting businesses with advanced digital tools, providing customized solutions for every need.",
@@ -764,6 +795,7 @@ export const translations = {
 
     // pages/proyectos
     proj_title: "Our Projects",
+    proj_desc: "Explore the high-impact software platforms and AI-powered solutions we are building.",
     proj_subtitle: "Digital solutions that drive businesses",
     proj_card1: "Business Web Platform",
     proj_card1_desc: "Development of a corporate web platform oriented to the management and visualization of projects, designed to optimize internal processes, centralize information, and improve strategic decision making.",
