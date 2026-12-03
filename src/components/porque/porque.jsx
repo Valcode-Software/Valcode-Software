@@ -107,7 +107,7 @@ const PorqueValcode = () => {
   const [cursor, setCursor] = useState({ x: 0, y: 0, w: 0 });
   const [clickKey, setClickKey] = useState(0);
   const autoRan = useRef(false);
-  const amcoInView = useInView(amcoCardRef, { once: true, amount: 0.5 });
+  const amcoInView = useInView(amcoCardRef, { once: true, amount: 0.3 });
   const sectionInView = useInView(sectionRef, { amount: 0.15 });
   const touring = tourStep >= 0;
   const activeTarget = touring ? TOUR[tourStep].id : null;
@@ -207,11 +207,19 @@ const PorqueValcode = () => {
     return { x: r.left - s.left + r.width / 2, y: r.top - s.top + r.height / 2, w: s.width };
   }, []);
 
-  const startTour = useCallback(() => {
-    const from = pointOf(startBtnRef.current);
-    if (from) setCursor(from);
-    setTourStep(0);
-  }, [pointOf]);
+  // guided = el usuario pidió el recorrido: ahí sí lo llevamos con scroll suave.
+  // Si toca o hace scroll, dejamos de mover la página y el cursor solo lo acompaña.
+  const guided = useRef(false);
+
+  const startTour = useCallback(
+    (byUser = false) => {
+      guided.current = byUser === true;
+      const from = pointOf(startBtnRef.current);
+      if (from) setCursor(from);
+      setTourStep(0);
+    },
+    [pointOf]
+  );
 
   const stopTour = useCallback(() => setTourStep(-1), []);
 
@@ -220,7 +228,7 @@ const PorqueValcode = () => {
     if (!amcoInView || autoRan.current) return;
     autoRan.current = true;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setTimeout(startTour, 700);
+    const id = window.setTimeout(() => startTour(false), 700);
     return () => window.clearTimeout(id);
   }, [amcoInView, startTour]);
 
@@ -240,11 +248,17 @@ const PorqueValcode = () => {
       return r.top >= 70 && r.bottom <= vh - 20 ? true : r.top < vh * 0.75 && r.bottom > vh * 0.25;
     };
 
+    const place = () => {
+      const p = pointOf(el);
+      if (p) setCursor(p);
+    };
+
     const run = () => {
       if (started || !isVisible()) return;
       started = true;
-      const p = pointOf(el);
-      if (p) setCursor(p);
+      place();
+      // las tarjetas tienen animación de entrada: reajustamos al terminar
+      timers.push(window.setTimeout(place, 700));
 
       if (step.click) {
         timers.push(
@@ -267,17 +281,27 @@ const PorqueValcode = () => {
 
     const onScroll = () => run();
     const onResize = () => {
-      const p = pointOf(el);
-      if (p && started) setCursor(p);
+      if (started) place();
     };
+    const release = () => {
+      guided.current = false;
+    };
+
+    if (guided.current && el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     timers.push(window.setTimeout(run, 250));
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
+    window.addEventListener("touchstart", release, { passive: true });
+    window.addEventListener("wheel", release, { passive: true });
 
     return () => {
       timers.forEach(window.clearTimeout);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("touchstart", release);
+      window.removeEventListener("wheel", release);
     };
   }, [tourStep, pointOf]);
 
@@ -291,7 +315,10 @@ const PorqueValcode = () => {
 
   const ring = (card) =>
     activeCard === card ? "ring-2 ring-blue-500/70 ring-offset-4 ring-offset-[#F5F7FA]" : "";
-  const bubbleLeft = cursor.x > cursor.w - 300;
+  // Burbuja siempre dentro de la pantalla (también en celular)
+  const bubbleW = Math.min(280, Math.max(180, cursor.w - 32));
+  const bubbleOffset =
+    Math.min(Math.max(cursor.x - bubbleW / 2, 16), Math.max(16, cursor.w - 16 - bubbleW)) - cursor.x;
 
   return (
     <section
@@ -352,9 +379,8 @@ const PorqueValcode = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ delay: 0.9, duration: 0.3 }}
-                className={`absolute top-8 w-max max-w-[240px] rounded-xl bg-slate-950 px-3.5 py-2.5 text-xs font-medium leading-snug text-white shadow-2xl sm:max-w-[280px] sm:text-sm ${
-                  bubbleLeft ? "right-2" : "left-5"
-                }`}
+                style={{ left: bubbleOffset, width: bubbleW }}
+                className="absolute top-8 rounded-xl bg-slate-950 px-3.5 py-2.5 text-xs font-medium leading-snug text-white shadow-2xl sm:text-sm"
               >
                 <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-wider text-cyan-400">
                   {tourStep + 1} / {TOUR.length}
@@ -374,7 +400,7 @@ const PorqueValcode = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-4 rounded-full border border-slate-200 bg-white/95 py-2 pl-5 pr-2 shadow-[0_20px_50px_-15px_rgba(15,40,80,0.45)] backdrop-blur-md"
+            className="fixed inset-x-0 bottom-4 z-50 mx-auto flex w-max max-w-[calc(100vw-24px)] items-center gap-3 rounded-full border border-slate-200 bg-white/95 py-1.5 pl-4 pr-1.5 sm:bottom-6 sm:gap-4 sm:py-2 sm:pl-5 sm:pr-2 shadow-[0_20px_50px_-15px_rgba(15,40,80,0.45)] backdrop-blur-md"
           >
             <span className="flex items-center gap-2 text-xs font-bold text-slate-800">
               <MousePointer2 className="h-3.5 w-3.5 text-blue-600" />
@@ -441,8 +467,8 @@ const PorqueValcode = () => {
           <button
             ref={startBtnRef}
             type="button"
-            onClick={touring ? stopTour : startTour}
-            className="mt-7 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 active:scale-95"
+            onClick={touring ? stopTour : () => startTour(true)}
+            className="mt-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-semibold sm:mt-7 sm:px-5 sm:py-2.5 sm:text-sm text-blue-700 shadow-sm transition hover:border-blue-300 hover:bg-blue-50 active:scale-95"
           >
             {touring ? <X className="h-4 w-4" /> : <MousePointer2 className="h-4 w-4" />}
             {touring ? tourCopy.skip : amcoInView ? tourCopy.replay : tourCopy.start}
