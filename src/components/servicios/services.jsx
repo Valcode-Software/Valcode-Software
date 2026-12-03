@@ -1,41 +1,62 @@
-import { HiArrowUpRight } from "react-icons/hi2";
-import img1 from "../../assets/img/automatizacion-inteligente.jpg";
-import img2 from "../../assets/img/plataformas-digitales.jpg";
-import img3 from "../../assets/img/ia-para-negocios.jpg";
-import img4 from "../../assets/img/asistentes-virtuales.png";
 import { useLanguage } from "../../context/LanguageContext";
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { Sparkles, CheckCircle2, TrendingUp, Award, Clock } from "lucide-react";
+import { motion as Motion } from "framer-motion";
+import { Sparkles, TrendingUp, Award, Clock, Plug } from "lucide-react";
+import {
+  SiGooglesheets,
+  SiGmail,
+  SiHubspot,
+  SiZoho,
+  SiClaude,
+  SiOllama,
+  SiElevenlabs,
+} from "react-icons/si";
+import { PiMicrosoftExcelLogoFill } from "react-icons/pi";
+
+/* Logo suelto (sin cuadro): grande, con brillo de su color y nombre al pie */
+const LogoItem = ({ item, delay = 0, size = "lg" }) => {
+  const iconSize = size === "xl" ? "h-16 w-16 sm:h-20 sm:w-20" : "h-14 w-14 sm:h-16 sm:w-16";
+  return (
+    <Motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ delay }}
+      className="group relative flex w-24 sm:w-28 flex-col items-center gap-3 cursor-default"
+      title={item.name}
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 h-20 w-20 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-60"
+        style={{ backgroundColor: item.color }}
+      />
+      <item.icon
+        className={`relative ${iconSize} drop-shadow-sm transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-110`}
+        style={{ color: item.color }}
+      />
+      <span className="relative text-sm font-semibold text-slate-500 transition-colors duration-300 group-hover:text-slate-900 whitespace-nowrap">
+        {item.name}
+      </span>
+    </Motion.div>
+  );
+};
 
 export default function Services() {
   const { t } = useLanguage();
   
-  const services = [
-    {
-      title: t("servicios_serv1_title") || "Automatización",
-      desc: t("servicios_serv1_desc") || "Optimizamos procesos clave con herramientas inteligentes.",
-      img: img1,
-      tag: "Automatización"
-    },
-    {
-      title: t("servicios_serv2_title") || "Plataformas Web",
-      desc: t("servicios_serv2_desc") || "Desarrollo de ecosistemas digitales a medida.",
-      img: img2,
-      tag: "Plataformas Web"
-    },
-    {
-      title: t("servicios_serv3_title") || "Inteligencia Artificial",
-      desc: t("servicios_serv3_desc") || "Modelos de machine learning que potencian tu negocio.",
-      img: img3,
-      tag: "Inteligencia Artificial"
-    },
-    {
-      title: t("servicios_serv4_title") || "Asistentes Virtuales",
-      desc: t("servicios_serv4_desc") || "Bots conversacionales para atención ininterrumpida.",
-      img: img4,
-      tag: "Asistentes & Bots"
-    },
+  // Herramientas con las que se conecta el agente
+  const integrations = [
+    { name: "Google Sheets", icon: SiGooglesheets, color: "#0F9D58" },
+    { name: "Excel", icon: PiMicrosoftExcelLogoFill, color: "#217346" },
+    { name: "Gmail", icon: SiGmail, color: "#EA4335" },
+    { name: "HubSpot", icon: SiHubspot, color: "#FF7A59" },
+    { name: "Zoho CRM", icon: SiZoho, color: "#E42527" },
+  ];
+
+  // Tecnología de IA que usamos
+  const tools = [
+    { name: "Claude", icon: SiClaude, color: "#D97757" },
+    { name: "Ollama", icon: SiOllama, color: "#0F172A" },
+    { name: "ElevenLabs", icon: SiElevenlabs, color: "#0F172A" },
   ];
 
   // Métricas corporativas orientadas a resultados
@@ -72,7 +93,7 @@ export default function Services() {
         
         {/* TÍTULO Y HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-20">
-          <motion.div 
+          <Motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -80,9 +101,9 @@ export default function Services() {
           >
             <Sparkles className="w-3.5 h-3.5 text-blue-600" />
             <span>{t("servicios_subtitle") || "Soluciones Tecnológicas de Vanguardia"}</span>
-          </motion.div>
+          </Motion.div>
 
-          <motion.h2 
+          <Motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -90,9 +111,9 @@ export default function Services() {
             className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 mb-4 sm:mb-6 tracking-tight"
           >
             {t("servicios_title") || "Nuestros Servicios"}
-          </motion.h2>
+          </Motion.h2>
           
-          <motion.p 
+          <Motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -100,13 +121,13 @@ export default function Services() {
             className="text-base sm:text-lg text-slate-600 font-light leading-relaxed"
           >
             {t("servicios_desc") || "Impulsamos la transformación digital de tu empresa mediante software a la medida, automatización inteligente y agentes de IA avanzados."}
-          </motion.p>
+          </Motion.p>
         </div>
 
         {/* BLOQUE DE ESTADÍSTICAS CORPORATIVAS */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-16 lg:mb-20">
           {corporateStats.map((stat, idx) => (
-            <motion.div
+            <Motion.div
               key={idx}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -121,79 +142,68 @@ export default function Services() {
                 <div className="text-xl sm:text-2xl font-extrabold text-slate-950">{stat.value}</div>
                 <div className="text-[11px] sm:text-xs text-slate-500 font-medium leading-tight">{stat.label}</div>
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
 
-        {/* GRID DE SERVICIOS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {services.map((service, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ delay: i * 0.1 }}
-              className="
-                group relative p-6 sm:p-8 lg:p-10 rounded-3xl
-                bg-white border border-slate-200/80
-                hover:border-slate-400/60
-                transition-all duration-500
-                hover:shadow-xl md:hover:-translate-y-1
-                min-h-[280px] sm:min-h-[320px]
-                flex flex-col justify-between
-                overflow-hidden
-              "
-            >
-              {/* IMAGEN DE FONDO EN HOVER (Con un filtro oscuro elegante) */}
-              <div className="absolute inset-0 z-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                <div className="absolute inset-0 bg-slate-950/85 z-10 backdrop-blur-[2px]" />
-                <img
-                  src={service.img}
-                  alt={service.title}
-                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
+        {/* INTEGRACIONES DEL AGENTE */}
+        <div className="text-center max-w-2xl mx-auto mb-10 lg:mb-14">
+          <Motion.span
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-[11px] tracking-widest uppercase font-semibold mb-4"
+          >
+            <Plug className="w-3.5 h-3.5" />
+            {t("servicios_int_badge")}
+          </Motion.span>
+          <Motion.h3
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ delay: 0.1 }}
+            className="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight mb-3"
+          >
+            {t("servicios_int_title")}
+          </Motion.h3>
+          <Motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-50px" }}
+            transition={{ delay: 0.2 }}
+            className="text-sm sm:text-base text-slate-600 leading-relaxed"
+          >
+            {t("servicios_int_desc")}
+          </Motion.p>
+        </div>
 
-              {/* Contenido Superior (Tag y Título/Desc) */}
-              <div className="relative z-10">
-                <span className="inline-block text-[10px] sm:text-xs font-mono font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 group-hover:bg-white/10 group-hover:text-white transition-colors mb-3 sm:mb-4">
-                  {service.tag}
-                </span>
-
-                <h3 className="text-xl sm:text-2xl font-bold tracking-wide text-slate-900 group-hover:text-white transition-colors mb-2 sm:mb-3">
-                  {service.title}
-                </h3>
-                
-                <p className="text-slate-600 group-hover:text-slate-300 transition-colors text-sm sm:text-base leading-relaxed">
-                  {service.desc}
-                </p>
-              </div>
-
-              {/* Botón Flotante Inferior */}
-              <div className="relative z-10 flex justify-between items-center mt-6 sm:mt-8 pt-4 border-t border-slate-100 group-hover:border-white/10 transition-colors">
-                <span className="text-[11px] sm:text-xs font-semibold text-slate-400 group-hover:text-slate-300 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-600 group-hover:text-blue-400" /> 
-                  <span className="hidden sm:inline">Solución Empresarial</span>
-                  <span className="sm:hidden">Empresarial</span>
-                </span>
-
-                <Link
-                  to="/servicios"
-                  className="
-                    w-10 h-10 sm:w-11 sm:h-11 rounded-full
-                    bg-slate-100 text-slate-900 border border-slate-200
-                    flex items-center justify-center
-                    group-hover:bg-white group-hover:text-blue-600 group-hover:border-white
-                    transition-all duration-300 shadow-sm
-                  "
-                >
-                  <HiArrowUpRight className="text-base sm:text-lg" />
-                </Link>
-              </div>
-            </motion.div>
+        <div className="flex flex-wrap justify-center gap-x-10 gap-y-10 sm:gap-x-14 lg:gap-x-20">
+          {integrations.map((item, i) => (
+            <LogoItem key={item.name} item={item} delay={i * 0.08} size="lg" />
           ))}
         </div>
+
+        {/* HERRAMIENTAS / TECNOLOGÍA QUE USAMOS */}
+        <Motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          className="mt-14 lg:mt-20"
+        >
+          <div className="flex items-center gap-4 mb-8">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-slate-200" />
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-widest text-slate-500 text-center">
+              {t("servicios_tools_title")}
+            </p>
+            <span className="h-px flex-1 bg-gradient-to-l from-transparent to-slate-200" />
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-x-14 gap-y-10 sm:gap-x-20 lg:gap-x-28">
+            {tools.map((tool, i) => (
+              <LogoItem key={tool.name} item={tool} delay={i * 0.1} size="xl" />
+            ))}
+          </div>
+        </Motion.div>
 
       </div>
     </section>

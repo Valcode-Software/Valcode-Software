@@ -3,8 +3,9 @@ import { motion as Motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { Volume2, VolumeX, CalendarCheck } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
-import heroImg from "../../assets/img/bussines.png";
-import agenteVideo from "../../assets/Video/agente via watsap valcode.mp4";
+//import heroImg from "../../assets/img/bussines.png";
+import heroVideo from "../../assets/Video/neuronas-valcode.mp4";
+import agenteVideo from "../../assets/Video/agente-whatsapp-iphone-web.mp4";
 import NeuralBrain from "./NeuralBrain";
 
 const CALENDLY_LINK = "https://calendly.com/softwarevalcode/nueva-reunion";
@@ -82,9 +83,12 @@ export default function HeroSection() {
         transition={{ duration: 15, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
         className="absolute inset-0"
       >
-        <img
-          src={heroImg}
-          alt="Agentes de IA Hero"
+        <video
+          src={heroVideo}
+          autoPlay
+          loop
+          muted
+          playsInline
           className="w-full h-full object-cover object-top opacity-75"
         />
       </Motion.div>
@@ -166,7 +170,12 @@ export default function HeroSection() {
             {t("hero_video_badge")}
           </div>
 
-          <div className="relative aspect-[464/832] h-[min(60vh,560px)] min-h-[380px] rounded-[2rem] border border-white/15 bg-black p-1.5 shadow-[0_30px_80px_-20px_rgba(37,99,235,0.55)] ring-1 ring-white/5">
+          <div className="relative aspect-[9/16] h-[min(84vh,780px)] min-h-[480px] max-w-[92vw]">
+            {/* Brillo suave detrás del teléfono (sin marco) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-[12%] rounded-full bg-blue-500/25 blur-[70px]"
+            />
             <video
               ref={videoRef}
               src={agenteVideo}
@@ -174,9 +183,9 @@ export default function HeroSection() {
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="auto"
               aria-label={t("hero_video_badge")}
-              className="h-full w-full rounded-[1.6rem] object-cover"
+              className="relative h-full w-full object-contain [filter:brightness(1.12)_contrast(1.08)_saturate(1.05)] [transform:translateZ(0)] [backface-visibility:hidden] [mask-image:radial-gradient(ellipse_85%_80%_at_50%_50%,#000_75%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_85%_80%_at_50%_50%,#000_75%,transparent_100%)]"
             />
             <button
               type="button"

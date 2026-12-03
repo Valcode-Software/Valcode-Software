@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
 import { RiLinkedinFill } from "react-icons/ri";
 import { HiMenu, HiX } from "react-icons/hi";
@@ -10,7 +10,7 @@ import logo from "../../assets/img/valcode_logo_all_white.png";
 const CALENDLY_LINK = "https://calendly.com/softwarevalcode/nueva-reunion";
 
 /* Interruptor de idioma Español / Inglés (mismo estilo que el antiguo switch de tema) */
-const LanguageToggle = ({ isEnglish, onToggle, label }) => (
+const LanguageToggle = ({ isEnglish, onToggle, label, transparent = false }) => (
   <button
     type="button"
     role="switch"
@@ -18,7 +18,9 @@ const LanguageToggle = ({ isEnglish, onToggle, label }) => (
     aria-label={label}
     title={label}
     onClick={onToggle}
-    className="relative flex h-10 w-[84px] shrink-0 items-center rounded-lg border border-slate-200 bg-slate-100/80 p-1 shadow-inner transition-colors duration-300 hover:border-slate-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
+    className={`relative flex h-10 w-[84px] shrink-0 items-center rounded-lg border p-1 shadow-inner transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 ${
+      transparent ? "border-white/25 bg-white/10 hover:border-white/40" : "border-slate-200 bg-slate-100/80 hover:border-slate-300"
+    }`}
   >
     <span
       aria-hidden="true"
@@ -26,13 +28,11 @@ const LanguageToggle = ({ isEnglish, onToggle, label }) => (
         isEnglish ? "translate-x-[39px]" : "translate-x-0"
       }`}
     />
-    <span className={`relative z-10 flex h-[30px] w-[37px] items-center justify-center gap-1 text-[11px] font-bold transition-colors duration-300 ${isEnglish ? "text-slate-400" : "text-blue-600"}`}>
-      <span className={`h-2.5 w-3.5 overflow-hidden rounded-[2px] transition-opacity duration-300 ${isEnglish ? "opacity-50" : "opacity-100"}`}><ES /></span>
-      ES
+    <span className={`relative z-10 flex h-[30px] w-[37px] items-center justify-center transition-colors duration-300 ${isEnglish ? (transparent ? "text-white/60" : "text-slate-400") : "text-blue-600"}`}>
+      <span className={`h-3.5 w-5 overflow-hidden rounded-[2px] transition-opacity duration-300 ${isEnglish ? "opacity-50" : "opacity-100"}`}><ES /></span>
     </span>
-    <span className={`relative z-10 ml-auto flex h-[30px] w-[37px] items-center justify-center gap-1 text-[11px] font-bold transition-colors duration-300 ${isEnglish ? "text-blue-600" : "text-slate-400"}`}>
-      <span className={`h-2.5 w-3.5 overflow-hidden rounded-[2px] transition-opacity duration-300 ${isEnglish ? "opacity-100" : "opacity-50"}`}><US /></span>
-      EN
+    <span className={`relative z-10 ml-auto flex h-[30px] w-[37px] items-center justify-center transition-colors duration-300 ${isEnglish ? "text-blue-600" : (transparent ? "text-white/60" : "text-slate-400")}`}>
+      <span className={`h-3.5 w-5 overflow-hidden rounded-[2px] transition-opacity duration-300 ${isEnglish ? "opacity-100" : "opacity-50"}`}><US /></span>
     </span>
   </button>
 );
@@ -46,6 +46,11 @@ const Navbar = () => {
   const [isAtTop, setIsAtTop] = useState(true);
   const [topBarClosed, setTopBarClosed] = useState(false);
   const showTopBar = isAtTop && !topBarClosed;
+  const { pathname } = useLocation();
+  // Solo el inicio tiene un hero oscuro detrás del navbar
+  const hasDarkHero = pathname === "/" || pathname === "/inicios";
+  // Transparente arriba del todo en el inicio; blanco al hacer scroll, con el menú móvil abierto o en otras páginas
+  const isTransparent = hasDarkHero && isAtTop && !isMobileMenuOpen;
   const navigate = useNavigate();
 
 
@@ -112,7 +117,11 @@ const Navbar = () => {
       {/* 2. BARRA PRINCIPAL (de lado a lado, siempre visible) */}
       <nav
         data-keep-light
-        className={`relative w-full flex flex-col bg-white/95 backdrop-blur-md shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)] font-sans`}
+        className={`relative w-full flex flex-col font-sans transition-[background-color,box-shadow,backdrop-filter] duration-500 ${
+          isTransparent
+            ? "bg-transparent shadow-none"
+            : "bg-white/95 backdrop-blur-md shadow-[0_4px_20px_-10px_rgba(0,0,0,0.1)]"
+        }`}
       >
         {/* Contenedor centralizado para monitores grandes */}
         <div className="w-full h-[90px] max-w-6xl mx-auto flex items-center justify-between lg:justify-center lg:gap-10 xl:gap-14 px-6">
@@ -126,7 +135,9 @@ const Navbar = () => {
               <img 
                 src={logo} 
                 alt="Logo Valcode" 
-                className="h-16 md:h-28 w-auto object-contain invert opacity-90 transition-all hover:opacity-100" 
+                className={`h-16 md:h-28 w-auto object-contain transition-all duration-500 hover:opacity-100 ${
+                  isTransparent ? "opacity-100" : "invert opacity-90"
+                }`} 
               />
             </div>
           </div>
@@ -137,13 +148,15 @@ const Navbar = () => {
               <li
                 key={item.id}
                 onClick={() => navigate(item.path)}
-                className="relative px-5 py-2 cursor-pointer text-[0.95rem] font-semibold text-slate-800 transition-all duration-300 hover:text-blue-600 group"
+                className={`relative px-5 py-2 cursor-pointer text-[0.95rem] font-semibold transition-all duration-300 group ${
+                  isTransparent ? "text-white hover:text-blue-300" : "text-slate-800 hover:text-blue-600"
+                }`}
               >
                 <span className="relative z-10">{item.label}</span>
                 {/* Línea azul al pasar el mouse */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-5 right-5 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full bg-blue-600 transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  className={`pointer-events-none absolute left-5 right-5 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full ${isTransparent ? "bg-blue-300" : "bg-blue-600"} transition-transform duration-300 ease-out group-hover:scale-x-100`}
                 />
               </li>
             ))}
@@ -152,12 +165,16 @@ const Navbar = () => {
           {/* ACCIONES DESKTOP */}
           <div className="hidden md:flex shrink-0 justify-end items-center gap-3">
             {/* Idioma ES / EN */}
-            <LanguageToggle isEnglish={isEnglish} onToggle={toggleLanguage} label={langLabel} />
+            <LanguageToggle isEnglish={isEnglish} onToggle={toggleLanguage} label={langLabel} transparent={isTransparent} />
 
             {/* Botón de Contacto */}
             <button
               onClick={() => navigate(contactItem.path)}
-              className="ml-2 px-6 py-2.5 rounded-lg border border-slate-800 text-slate-800 text-sm font-semibold tracking-wide transition-all duration-300 hover:bg-slate-800 hover:text-white hover:scale-[1.02] active:scale-95"
+              className={`ml-2 px-6 py-2.5 rounded-lg border text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-[1.02] active:scale-95 ${
+                isTransparent
+                  ? "border-white/80 text-white hover:bg-white hover:text-slate-900"
+                  : "border-slate-800 text-slate-800 hover:bg-slate-800 hover:text-white"
+              }`}
             >
               {contactItem.label}
             </button>
@@ -175,10 +192,12 @@ const Navbar = () => {
 
           {/* BOTÓN MENÚ MÓVIL (Reubicado dentro del flex en lugar de absolute) */}
           <div className="md:hidden mr-2">
-            <LanguageToggle isEnglish={isEnglish} onToggle={toggleLanguage} label={langLabel} />
+            <LanguageToggle isEnglish={isEnglish} onToggle={toggleLanguage} label={langLabel} transparent={isTransparent} />
           </div>
           <div
-            className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-slate-50 border border-slate-100 text-2xl text-slate-800 cursor-pointer transition-transform duration-300 active:scale-90 shadow-sm"
+            className={`md:hidden flex items-center justify-center w-10 h-10 rounded-full border text-2xl cursor-pointer transition-all duration-300 active:scale-90 shadow-sm ${
+              isTransparent ? "bg-white/10 border-white/25 text-white" : "bg-slate-50 border-slate-100 text-slate-800"
+            }`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <HiX /> : <HiMenu />}
@@ -240,4 +259,4 @@ const Navbar = () => {
   );
 };
 
-export default Navbar;
+export default Navbar;

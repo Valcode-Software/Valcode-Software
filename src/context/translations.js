@@ -150,18 +150,10 @@ export const translations = {
     tech_tools_title: "Tecnologías que pueden integrar tu solución",
 
     // industrias
-    industries_title: "Industrias en las que nos especializamos",
-    industries_tag: "Impacto transversal",
-    industries_subtitle: "Soluciones digitales diseñadas para diferentes sectores empresariales",
-    industries_automotriz: "Software Automotriz",
-    industries_finanzas: "Software para banca y finanzas",
-    industries_educacion: "Educación",
-    industries_medios: "Medios | Entretenimiento | Ticketing",
-    industries_alimentos: "Bebidas y alimentos",
-    industries_gobierno: "Gobierno",
-    industries_salud: "Sector Salud",
-    industries_hotelera: "Gestión Hotelera",
-    industries_contactanos: "Contáctanos",
+    industries_title: "Agentes de ventas con IA para tu industria",
+    industries_tag: "Agentes por industria",
+    industries_subtitle: "Los negocios que más venden por WhatsApp en Colombia y Latinoamérica ya tienen su agente listo para atender, vender y agendar 24/7.",
+    industries_contactanos: "Quiero mi agente",
 
     // porque
     porque_subtitle: "¿POR QUÉ ELEGIRNOS?",
@@ -253,6 +245,18 @@ export const translations = {
     servicios_serv3_desc: "Transformamos datos en decisiones inteligentes y oportunidades reales.",
     servicios_serv4_title: "AGENTES Y ASISTENTES VIRTUALES",
     servicios_serv4_desc: "Bots y copilotos que atienden clientes, venden y optimizan procesos 24/7.",
+    servicios_int_badge: "Integraciones",
+    servicios_int_title: "Tu agente se conecta con las herramientas que ya usas",
+    servicios_int_desc: "Lee, registra y actualiza información automáticamente, sin que tu equipo tenga que copiar y pegar.",
+    servicios_int_sheets: "Registra pedidos, clientes y reservas en tiempo real.",
+    servicios_int_excel: "Lee y actualiza inventarios, precios y reportes.",
+    servicios_int_gmail: "Envía confirmaciones, cotizaciones y seguimientos automáticos.",
+    servicios_int_crm: "Crea leads y actualiza el historial de cada cliente.",
+    servicios_int_status: "Integración activa",
+    servicios_tools_title: "Tecnología que impulsa nuestros agentes",
+    servicios_tool_claude: "Razonamiento y conversación",
+    servicios_tool_ollama: "Modelos de IA locales y privados",
+    servicios_tool_eleven: "Voz natural y realista",
 
     // whatsapp
     wpp_mensaje: "Hola Valcode Software! Me gustaría obtener más información sobre sus servicios.",
@@ -647,18 +651,10 @@ export const translations = {
     tech_tools_title: "Technologies that can power your solution",
 
     // industrias
-    industries_title: "Industries we specialize in",
-    industries_tag: "Cross-industry impact",
-    industries_subtitle: "Digital solutions designed for different business sectors",
-    industries_automotriz: "Automotive Software",
-    industries_finanzas: "Software for Banking and Finance",
-    industries_educacion: "Education",
-    industries_medios: "Media | Entertainment | Ticketing",
-    industries_alimentos: "Food and Beverages",
-    industries_gobierno: "Government",
-    industries_salud: "Health Sector",
-    industries_hotelera: "Hotel Management",
-    industries_contactanos: "Contact Us",
+    industries_title: "AI sales agents for your industry",
+    industries_tag: "Agents by industry",
+    industries_subtitle: "The businesses that sell the most on WhatsApp in Colombia and Latin America already have an agent ready to serve, sell and book 24/7.",
+    industries_contactanos: "I want my agent",
 
     // porque
     porque_subtitle: "WHY CHOOSE US?",
@@ -750,6 +746,18 @@ export const translations = {
     servicios_serv3_desc: "We turn data into intelligent decisions and real opportunities.",
     servicios_serv4_title: "VIRTUAL AGENTS AND ASSISTANTS",
     servicios_serv4_desc: "Bots and copilots that serve clients, sell, and optimize processes 24/7.",
+    servicios_int_badge: "Integrations",
+    servicios_int_title: "Your agent connects to the tools you already use",
+    servicios_int_desc: "It reads, logs and updates information automatically, so your team never has to copy and paste.",
+    servicios_int_sheets: "Logs orders, clients and bookings in real time.",
+    servicios_int_excel: "Reads and updates inventory, prices and reports.",
+    servicios_int_gmail: "Sends confirmations, quotes and automatic follow-ups.",
+    servicios_int_crm: "Creates leads and updates every client's history.",
+    servicios_int_status: "Active integration",
+    servicios_tools_title: "Technology powering our agents",
+    servicios_tool_claude: "Reasoning and conversation",
+    servicios_tool_ollama: "Local, private AI models",
+    servicios_tool_eleven: "Natural, lifelike voice",
 
     // whatsapp
     wpp_mensaje: "Hello Valcode Software! I would like to get more information about your services.",
